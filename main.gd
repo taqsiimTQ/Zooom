@@ -1,10 +1,10 @@
 extends Node3D
 
-const COURSE = preload("res://level_1.tscn")
-const PLAYER = preload("res://player.tscn")
-const RESTART = preload("res://assets/Re_Zero.mp3")
-const FALL = preload("res://assets/dioTimeStop.mp3")
-const WIN = preload("res://assets/gameWin.wav")
+const COURSE = preload("res://levels/course_01/level_1.tscn")
+const PLAYER = preload("res://player/player.tscn")
+const RESTART = preload("res://assets/sfx/Re_Zero.mp3")
+const FALL = preload("res://assets/sfx/dioTimeStop.mp3")
+const WIN = preload("res://assets/sfx/gameWin.wav")
 enum State { MENU, RUNNING, FALLING, RESULT, RESTARTING }
 
 @onready var menu = $UI/Center/Menu
@@ -19,8 +19,8 @@ var transition: Tween
 
 func _ready():
 	get_tree().auto_accept_quit = false
-	$MenuMusic.stream = preload("res://assets/menu.ogg")
-	$LevelMusic.stream = preload("res://assets/level.ogg")
+	$MenuMusic.stream = preload("res://assets/sfx/menu.ogg")
+	$LevelMusic.stream = preload("res://assets/sfx/level.ogg")
 	for track in [$MenuMusic,$LevelMusic]:
 		track.stream.loop = true
 		track.volume_linear = 0
