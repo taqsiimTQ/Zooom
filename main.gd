@@ -13,38 +13,13 @@ var level: Node3D
 var player: CharacterBody3D
 var destination: Marker3D
 var elapsed := 0.0
-var music_enabled := true
-var fade_music: Tween
 var transition: Tween
 
 func _ready():
 	get_tree().auto_accept_quit = false
-	$MenuMusic.stream = preload("res://assets/sfx/menu.ogg")
-	$LevelMusic.stream = preload("res://assets/sfx/level.ogg")
-	for track in [$MenuMusic,$LevelMusic]:
-		track.stream.loop = true
-		track.volume_linear = 0
-	$UI/Music.pressed.connect(toggle_music)
 	menu.get_node("Play").pressed.connect(play)
 	menu.get_node("Exit").pressed.connect(exit_menu)
 	show_menu()
-
-func toggle_music():
-	music_enabled = not music_enabled
-	$UI/Music.text = "Music on" if music_enabled else "Music off"
-	update_music()
-
-func update_music():
-	if fade_music:
-		fade_music.kill()
-	fade_music = create_tween().set_parallel().set_ignore_time_scale()
-	for track in [$MenuMusic,$LevelMusic]:
-		var active: bool = music_enabled and ((state == State.MENU) == (track == $MenuMusic))
-		if active and not track.playing:
-			track.play()
-		fade_music.tween_property(track,"volume_linear",0.5 if active else 0.0,1)
-		if not active:
-			fade_music.tween_callback(track.stop).set_delay(1)
 
 func reset_run():
 	if transition:
@@ -70,9 +45,7 @@ func show_menu():
 	menu.get_node("Exit").text = "Quit"
 	menu.get_node("Result").hide()
 	$UI/Center.show()
-	$UI/Music.show()
 	menu.get_node("Play").grab_focus()
-	update_music()
 
 func exit_menu():
 	if state == State.MENU:
@@ -86,12 +59,9 @@ func _notification(what):
 
 func quit_game():
 	set_process_unhandled_input(false)
-	if fade_music:
-		fade_music.kill()
 	if transition:
 		transition.kill()
-	for track in [$MenuMusic, $LevelMusic, $Effects]:
-		track.stop()
+	$Effects.stop()
 	# Allow the audio mixer to release the active streams before teardown.
 	await get_tree().create_timer(0.1, true, false, true).timeout
 	get_tree().quit()
@@ -131,9 +101,7 @@ func start_run():
 	$UI/Timer.show()
 	$UI/Crosshair.show()
 	$UI/Center.hide()
-	$UI/Music.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	update_music()
 
 func _physics_process(dt):
 	if state != State.RUNNING:

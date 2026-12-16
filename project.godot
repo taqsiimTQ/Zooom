@@ -65,6 +65,14 @@ grapple={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="Ground"
+3d_physics/layer_2="Wall"
+3d_physics/layer_3="Slope"
+3d_physics/layer_4="Obstacle"
+3d_physics/layer_5="Player"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

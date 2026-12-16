@@ -32,8 +32,6 @@ shadow_enabled = true
 [node name="MenuCamera" type="Camera3D" parent="."]
 fov = 60.0
 
-[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
-[node name="LevelMusic" type="AudioStreamPlayer" parent="."]
 [node name="Effects" type="AudioStreamPlayer" parent="."]
 
 [node name="UI" type="CanvasLayer" parent="."]
@@ -101,14 +99,3 @@ custom_minimum_size = Vector2(200, 46)
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 text = "Quit"
-
-[node name="Music" type="Button" parent="UI"]
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -170.0
-offset_top = -62.0
-offset_right = -26.0
-offset_bottom = -24.0
-text = "Music on"
