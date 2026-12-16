@@ -1,12 +1,12 @@
-[gd_scene format=3]
+[gd_scene load_steps=5 format=3 uid="uid://kfkbxu0sp8lk"]
 
 [ext_resource type="Script" path="res://main.gd" id="1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
 sky_top_color = Color(0.18, 0.39, 0.68, 1)
 sky_horizon_color = Color(0.84, 0.91, 0.97, 1)
-ground_horizon_color = Color(0.84, 0.91, 0.97, 1)
 ground_bottom_color = Color(0.31, 0.29, 0.27, 1)
+ground_horizon_color = Color(0.84, 0.91, 0.97, 1)
 ground_curve = 0.08
 
 [sub_resource type="Sky" id="Sky"]
@@ -25,12 +25,16 @@ script = ExtResource("1")
 environment = SubResource("Environment")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-50, -30, 0)
+transform = Transform3D(0.866025, 0.383022, -0.321394, 0, 0.642788, 0.766044, 0.5, -0.663414, 0.55667, 0, 0, 0)
 light_color = Color(1, 0.957, 0.839, 1)
 shadow_enabled = true
 
 [node name="MenuCamera" type="Camera3D" parent="."]
 fov = 60.0
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+
+[node name="LevelMusic" type="AudioStreamPlayer" parent="."]
 
 [node name="Effects" type="AudioStreamPlayer" parent="."]
 
@@ -38,16 +42,18 @@ fov = 60.0
 
 [node name="Timer" type="Label" parent="UI"]
 visible = false
+anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 22.0
 offset_top = -54.0
-theme_override_font_sizes/font_size = 24
 theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
 text = "00:00.00"
 
 [node name="Crosshair" type="Label" parent="UI"]
 visible = false
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -56,46 +62,65 @@ offset_left = -16.0
 offset_top = -16.0
 offset_right = 16.0
 offset_bottom = 16.0
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.75)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 18
+text = "●"
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 18
-theme_override_constants/outline_size = 2
-theme_override_colors/font_outline_color = Color(1,1,1,0.75)
-text = "●"
 
 [node name="Fade" type="ColorRect" parent="UI"]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0,0,0,0)
 mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
 [node name="Center" type="CenterContainer" parent="UI"]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Menu" type="VBoxContainer" parent="UI/Center"]
+layout_mode = 2
 theme_override_constants/separation = 24
 
 [node name="Title" type="Label" parent="UI/Center/Menu"]
-theme_override_font_sizes/font_size = 80
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.25)
 theme_override_constants/outline_size = 4
-theme_override_colors/font_outline_color = Color(0,0,0,0.25)
-horizontal_alignment = 1
+theme_override_font_sizes/font_size = 80
 text = "ZoooM"
+horizontal_alignment = 1
 
 [node name="Result" type="Label" parent="UI/Center/Menu"]
 visible = false
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
 [node name="Play" type="Button" parent="UI/Center/Menu"]
 custom_minimum_size = Vector2(200, 46)
+layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 text = "Play"
 
 [node name="Exit" type="Button" parent="UI/Center/Menu"]
 custom_minimum_size = Vector2(200, 46)
+layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 text = "Quit"
+
+[node name="Music" type="Button" parent="UI"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -62.0
+offset_right = -26.0
+offset_bottom = -24.0
+text = "Music on"

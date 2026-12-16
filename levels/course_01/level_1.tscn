@@ -1,9 +1,9 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://bqqe2rdqb7so6"]
 
-[ext_resource type="Texture2D" path="res://assets/materials/blue_grid.png" id="1_ihfcg"]
-[ext_resource type="Texture2D" path="res://assets/materials/grid.png" id="2_rka8t"]
-[ext_resource type="Texture2D" path="res://assets/materials/black_grid.png" id="3_5hph3"]
-[ext_resource type="Texture2D" path="res://assets/materials/floor02.png" id="4_j7kpp"]
+[ext_resource type="Texture2D" uid="uid://bp6d4joqt3coo" path="res://assets/materials/blue_grid.png" id="1_ihfcg"]
+[ext_resource type="Texture2D" uid="uid://cp4ysh3rf60km" path="res://assets/materials/grid.png" id="2_rka8t"]
+[ext_resource type="Texture2D" uid="uid://yupwe0nd4kx6" path="res://assets/materials/black_grid.png" id="3_5hph3"]
+[ext_resource type="Texture2D" uid="uid://cki0ovig20chs" path="res://assets/materials/floor02.png" id="4_j7kpp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bjebc"]
 resource_name = "blue_grid"

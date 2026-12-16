@@ -1,6 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://player/player.gd" id="1"]
+[ext_resource type="Script" path="res://player/player_camera.gd" id="2"]
+[ext_resource type="Script" path="res://player/player_crouch.gd" id="3"]
+[ext_resource type="Script" path="res://player/player_movement.gd" id="4"]
+[ext_resource type="Script" path="res://player/player_wall_run.gd" id="5"]
+[ext_resource type="Script" path="res://player/player_grapple.gd" id="6"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 height = 2.455644
@@ -37,6 +42,7 @@ shape = SubResource("Capsule")
 [node name="Camera" type="Camera3D" parent="."]
 position = Vector3(-0.11, 0.707, 0)
 fov = 60.0
+script = ExtResource("2")
 
 [node name="Launcher" type="MeshInstance3D" parent="Camera"]
 position = Vector3(1.06, -0.52, -1.4)
@@ -46,3 +52,15 @@ mesh = SubResource("Launcher")
 visible = false
 top_level = true
 mesh = SubResource("Cable")
+
+[node name="Crouch" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Movement" type="Node" parent="."]
+script = ExtResource("4")
+
+[node name="WallRun" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="Grapple" type="Node" parent="."]
+script = ExtResource("6")

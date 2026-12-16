@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://bdhwj57bm0aii"
-path="res://.godot/imported/dioTimeStop.mp3-7c4c55ec2e258976ac710c0822d76cdb.mp3str"
+path="res://.godot/imported/dioTimeStop.mp3-f8f48b6f805c8e9191f005ed41d2fa88.mp3str"
 
 [deps]
 
-source_file="res://assets/dioTimeStop.mp3"
-dest_files=["res://.godot/imported/dioTimeStop.mp3-7c4c55ec2e258976ac710c0822d76cdb.mp3str"]
+source_file="res://assets/sfx/dioTimeStop.mp3"
+dest_files=["res://.godot/imported/dioTimeStop.mp3-f8f48b6f805c8e9191f005ed41d2fa88.mp3str"]
 
 [params]
 
