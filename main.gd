@@ -1,10 +1,11 @@
 extends Node3D
 
-const COURSE = preload("res://levels/course_01/level_1.tscn")
+const COURSES = [
+	{"name": "Course 2: Spaceship", "scene": preload("res://levels/course_02/level_2.tscn")},
+	{"name": "Course 1: Grid", "scene": preload("res://levels/course_01/level_1.tscn")},
+]
 const PLAYER = preload("res://player/player.tscn")
 const RESTART = preload("res://assets/sfx/Re_Zero.mp3")
-const FALL = preload("res://assets/sfx/dioTimeStop.mp3")
-const WIN = preload("res://assets/sfx/gameWin.wav")
 enum State { MENU, RUNNING, FALLING, RESULT, RESTARTING }
 
 @onready var menu = $UI/Center/Menu
@@ -16,18 +17,20 @@ var elapsed := 0.0
 var music_enabled := true
 var fade_music: Tween
 var transition: Tween
+var course_index := 0
 
 func _ready():
 	get_tree().auto_accept_quit = false
-	$MenuMusic.stream = preload("res://assets/sfx/menu.ogg")
-	$LevelMusic.stream = preload("res://assets/sfx/level.ogg")
-	for track in [$MenuMusic,$LevelMusic]:
-		track.stream.loop = true
-		track.volume_linear = 0
 	$UI/Music.pressed.connect(toggle_music)
+	menu.get_node("Level").pressed.connect(cycle_level)
+	menu.get_node("Level").text = COURSES[course_index].name
 	menu.get_node("Play").pressed.connect(play)
 	menu.get_node("Exit").pressed.connect(exit_menu)
 	show_menu()
+
+func cycle_level():
+	course_index = (course_index + 1) % COURSES.size()
+	menu.get_node("Level").text = COURSES[course_index].name
 
 func toggle_music():
 	music_enabled = not music_enabled
@@ -97,21 +100,13 @@ func quit_game():
 	get_tree().quit()
 
 func play():
-	if state == State.MENU:
+	if state == State.MENU or state == State.RESULT:
 		start_run()
-	elif state == State.RESULT:
-		state = State.RESTARTING
-		transition.kill()
-		$Effects.stream = RESTART
-		$Effects.play()
-		transition = create_tween()
-		transition.tween_interval(RESTART.get_length())
-		transition.tween_callback(start_run)
 
 func start_run():
 	reset_run()
 	state = State.RUNNING
-	level = COURSE.instantiate()
+	level = COURSES[course_index].scene.instantiate()
 	add_child(level)
 	destination = level.get_node("pointB")
 	player = PLAYER.instantiate()
@@ -158,7 +153,6 @@ func finish(won: bool):
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	$UI/Crosshair.hide()
 	$UI/Timer.hide()
-	$Effects.stream = WIN if won else FALL
 	$Effects.play()
 	transition = create_tween().set_ignore_time_scale()
 	if won:
@@ -189,8 +183,12 @@ func show_result(won: bool):
 	menu.get_node("Play").grab_focus()
 
 func _unhandled_input(event):
-	if event.is_action_pressed("ui_cancel") and state != State.MENU:
+	if state == State.MENU:
+		return
+	if event.is_action_pressed("ui_cancel"):
 		show_menu()
+	elif event.is_action_pressed("reset"):
+		start_run()
 
 func _exit_tree():
 	Engine.time_scale = 1

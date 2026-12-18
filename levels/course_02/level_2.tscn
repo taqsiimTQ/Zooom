@@ -1,0 +1,760 @@
+[gd_scene format=3 uid="uid://bb3myw4iv44op"]
+
+[ext_resource type="Texture2D" uid="uid://bw0evnqhovouh" path="res://assets/HDR_blue_nebulae_3.hdr" id="1_hdr"]
+[ext_resource type="Texture2D" uid="uid://bp6d4joqt3coo" path="res://assets/materials/blue_grid.png" id="2_blue"]
+[ext_resource type="Texture2D" uid="uid://cki0ovig20chs" path="res://assets/materials/floor02.png" id="3_floor"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_space"]
+panorama = ExtResource("1_hdr")
+energy_multiplier = 49.76
+
+[sub_resource type="Sky" id="Sky_space"]
+sky_material = SubResource("PanoramaSkyMaterial_space")
+
+[sub_resource type="Environment" id="Environment_space"]
+background_mode = 2
+sky = SubResource("Sky_space")
+ambient_light_source = 3
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="MatFloor"]
+albedo_texture = ExtResource("3_floor")
+metallic = 0.45
+roughness = 0.45
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="Mesh_EntryFloor"]
+material = SubResource("MatFloor")
+size = Vector3(12, 2, 50)
+
+[sub_resource type="BoxShape3D" id="Shape_EntryFloor"]
+size = Vector3(12, 2, 50)
+
+[sub_resource type="StandardMaterial3D" id="MatTrimCyan"]
+albedo_color = Color(0.12, 0.88, 1, 1)
+emission_enabled = true
+emission = Color(0.12, 0.88, 1, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="Mesh_FloorTrim"]
+material = SubResource("MatTrimCyan")
+size = Vector3(0.2, 0.15, 50)
+
+[sub_resource type="StandardMaterial3D" id="MatHull"]
+albedo_color = Color(0.11, 0.13, 0.17, 1)
+metallic = 0.65
+roughness = 0.38
+
+[sub_resource type="BoxMesh" id="Mesh_EntryCeiling"]
+material = SubResource("MatHull")
+size = Vector3(14, 1, 50)
+
+[sub_resource type="BoxShape3D" id="Shape_EntryCeiling"]
+size = Vector3(14, 1, 50)
+
+[sub_resource type="BoxMesh" id="Mesh_EntrySill"]
+material = SubResource("MatHull")
+size = Vector3(1, 2, 50)
+
+[sub_resource type="BoxShape3D" id="Shape_EntrySill"]
+size = Vector3(1, 2, 50)
+
+[sub_resource type="StandardMaterial3D" id="MatWindowGlass"]
+transparency = 1
+albedo_color = Color(0.45, 0.72, 0.95, 0.12)
+metallic = 0.25
+roughness = 0.05
+
+[sub_resource type="BoxMesh" id="Mesh_EntryWindow"]
+material = SubResource("MatWindowGlass")
+size = Vector3(0.15, 5, 48)
+
+[sub_resource type="BoxShape3D" id="Shape_EntryWindow"]
+size = Vector3(0.15, 5, 48)
+
+[sub_resource type="BoxMesh" id="Mesh_RibPillar"]
+material = SubResource("MatHull")
+size = Vector3(0.8, 9, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_RibPillar"]
+size = Vector3(0.8, 9, 1.2)
+
+[sub_resource type="BoxMesh" id="Mesh_RibBeam"]
+material = SubResource("MatHull")
+size = Vector3(13, 0.8, 1.2)
+
+[sub_resource type="BoxMesh" id="Mesh_SlideBarrier"]
+material = SubResource("MatHull")
+size = Vector3(12, 6.5, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_SlideBarrier"]
+size = Vector3(12, 6.5, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="MatTrimAmber"]
+albedo_color = Color(1, 0.55, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.5, 0.05, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="Mesh_SlideStrip"]
+material = SubResource("MatTrimAmber")
+size = Vector3(11.6, 0.2, 1.25)
+
+[sub_resource type="BoxMesh" id="Mesh_ChasmCeiling"]
+material = SubResource("MatHull")
+size = Vector3(28, 1, 66)
+
+[sub_resource type="BoxShape3D" id="Shape_ChasmCeiling"]
+size = Vector3(28, 1, 66)
+
+[sub_resource type="BoxMesh" id="Mesh_ChasmGirder"]
+material = SubResource("MatHull")
+size = Vector3(1.2, 2, 66)
+
+[sub_resource type="BoxMesh" id="Mesh_ChasmWindow"]
+material = SubResource("MatWindowGlass")
+size = Vector3(0.2, 12, 64)
+
+[sub_resource type="BoxShape3D" id="Shape_ChasmWindow"]
+size = Vector3(0.2, 12, 64)
+
+[sub_resource type="StandardMaterial3D" id="MatWallRun"]
+albedo_texture = ExtResource("2_blue")
+emission_enabled = true
+emission = Color(0.06, 0.48, 0.95, 1)
+emission_energy_multiplier = 0.85
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="Mesh_WallRun"]
+material = SubResource("MatWallRun")
+size = Vector3(1, 6, 18)
+
+[sub_resource type="BoxShape3D" id="Shape_WallRun"]
+size = Vector3(1, 6, 18)
+
+[sub_resource type="BoxMesh" id="Mesh_HangarEntry"]
+material = SubResource("MatFloor")
+size = Vector3(14, 2, 20)
+
+[sub_resource type="BoxShape3D" id="Shape_HangarEntry"]
+size = Vector3(14, 2, 20)
+
+[sub_resource type="BoxMesh" id="Mesh_HangarCeiling"]
+material = SubResource("MatHull")
+size = Vector3(36, 1, 88)
+
+[sub_resource type="BoxShape3D" id="Shape_HangarCeiling"]
+size = Vector3(36, 1, 88)
+
+[sub_resource type="BoxMesh" id="Mesh_HangarWindow"]
+material = SubResource("MatWindowGlass")
+size = Vector3(0.2, 18, 60)
+
+[sub_resource type="BoxShape3D" id="Shape_HangarWindow"]
+size = Vector3(0.2, 18, 60)
+
+[sub_resource type="BoxMesh" id="Mesh_GrappleBeam"]
+material = SubResource("MatHull")
+size = Vector3(6, 1.5, 2.5)
+
+[sub_resource type="BoxShape3D" id="Shape_GrappleBeam"]
+size = Vector3(6, 1.5, 2.5)
+
+[sub_resource type="BoxMesh" id="Mesh_GrappleStrip"]
+material = SubResource("MatTrimAmber")
+size = Vector3(6.1, 0.3, 2.6)
+
+[sub_resource type="BoxMesh" id="Mesh_HangarExit"]
+material = SubResource("MatFloor")
+size = Vector3(14, 2, 16)
+
+[sub_resource type="BoxShape3D" id="Shape_HangarExit"]
+size = Vector3(14, 2, 16)
+
+[sub_resource type="StandardMaterial3D" id="MatJumpPad"]
+albedo_color = Color(0.15, 1, 0.55, 1)
+emission_enabled = true
+emission = Color(0.15, 1, 0.55, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="BoxMesh" id="Mesh_JumpPad"]
+material = SubResource("MatJumpPad")
+size = Vector3(4, 0.4, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_JumpPad"]
+size = Vector3(4, 1, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_MovingPlatform"]
+material = SubResource("MatFloor")
+size = Vector3(8, 1.5, 10)
+
+[sub_resource type="BoxShape3D" id="Shape_MovingPlatform"]
+size = Vector3(8, 1.5, 10)
+
+[sub_resource type="BoxMesh" id="Mesh_ShuttleTrim"]
+material = SubResource("MatTrimCyan")
+size = Vector3(8.1, 0.2, 10.1)
+
+[sub_resource type="BoxMesh" id="Mesh_AirlockWindow"]
+material = SubResource("MatWindowGlass")
+size = Vector3(0.2, 14, 44)
+
+[sub_resource type="BoxShape3D" id="Shape_AirlockWindow"]
+size = Vector3(0.2, 14, 44)
+
+[sub_resource type="BoxMesh" id="Mesh_BridgeDeck"]
+material = SubResource("MatFloor")
+size = Vector3(16, 2, 40)
+
+[sub_resource type="BoxShape3D" id="Shape_BridgeDeck"]
+size = Vector3(16, 2, 40)
+
+[sub_resource type="BoxMesh" id="Mesh_BridgeCeiling"]
+material = SubResource("MatHull")
+size = Vector3(18, 1, 42)
+
+[sub_resource type="BoxShape3D" id="Shape_BridgeCeiling"]
+size = Vector3(18, 1, 42)
+
+[sub_resource type="BoxMesh" id="Mesh_BridgeSideWindow"]
+material = SubResource("MatWindowGlass")
+size = Vector3(0.2, 9, 38)
+
+[sub_resource type="BoxShape3D" id="Shape_BridgeSideWindow"]
+size = Vector3(0.2, 9, 38)
+
+[sub_resource type="BoxMesh" id="Mesh_BridgeFrontWindow"]
+material = SubResource("MatWindowGlass")
+size = Vector3(16, 10, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_BridgeFrontWindow"]
+size = Vector3(16, 10, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_BridgeSlide"]
+material = SubResource("MatHull")
+size = Vector3(16, 7.5, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_BridgeSlide"]
+size = Vector3(16, 7.5, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="MatGoal"]
+transparency = 1
+albedo_color = Color(0.2, 0.95, 1, 0.75)
+emission_enabled = true
+emission = Color(0.2, 0.95, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="CylinderMesh" id="Mesh_Goal"]
+material = SubResource("MatGoal")
+top_radius = 2.5
+bottom_radius = 2.5
+height = 5.0
+
+[sub_resource type="CylinderShape3D" id="Shape_Goal"]
+height = 5.0
+radius = 2.5
+
+[node name="Level2_Spaceship" type="Node3D" unique_id=1996548667]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1076520952]
+environment = SubResource("Environment_space")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1156654469]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 40, 0)
+light_color = Color(0.78, 0.88, 1, 1)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="DockingCorridor" type="Node3D" parent="." unique_id=1535880070]
+
+[node name="EntryFloor" type="StaticBody3D" parent="DockingCorridor" unique_id=1155469487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.5, 21)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/EntryFloor" unique_id=2060254240]
+mesh = SubResource("Mesh_EntryFloor")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/EntryFloor" unique_id=276671425]
+shape = SubResource("Shape_EntryFloor")
+
+[node name="TrimLeft" type="MeshInstance3D" parent="DockingCorridor/EntryFloor" unique_id=1362478407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 1.05, 0)
+mesh = SubResource("Mesh_FloorTrim")
+
+[node name="TrimRight" type="MeshInstance3D" parent="DockingCorridor/EntryFloor" unique_id=1418806849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 1.05, 0)
+mesh = SubResource("Mesh_FloorTrim")
+
+[node name="EntryCeiling" type="StaticBody3D" parent="DockingCorridor" unique_id=261532136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 21)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/EntryCeiling" unique_id=1637178231]
+mesh = SubResource("Mesh_EntryCeiling")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/EntryCeiling" unique_id=1817723641]
+shape = SubResource("Shape_EntryCeiling")
+
+[node name="SillLeft" type="StaticBody3D" parent="DockingCorridor" unique_id=1076472120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 14.5, 21)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/SillLeft" unique_id=605915862]
+mesh = SubResource("Mesh_EntrySill")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/SillLeft" unique_id=1673508369]
+shape = SubResource("Shape_EntrySill")
+
+[node name="SillRight" type="StaticBody3D" parent="DockingCorridor" unique_id=1403898808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 14.5, 21)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/SillRight" unique_id=2008315726]
+mesh = SubResource("Mesh_EntrySill")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/SillRight" unique_id=166645700]
+shape = SubResource("Shape_EntrySill")
+
+[node name="HeaderLeft" type="StaticBody3D" parent="DockingCorridor" unique_id=1032212598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 21.5, 21)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/HeaderLeft" unique_id=1742240635]
+mesh = SubResource("Mesh_EntrySill")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/HeaderLeft" unique_id=358171026]
+shape = SubResource("Shape_EntrySill")
+
+[node name="HeaderRight" type="StaticBody3D" parent="DockingCorridor" unique_id=2048959615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 21.5, 21)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/HeaderRight" unique_id=1645879631]
+mesh = SubResource("Mesh_EntrySill")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/HeaderRight" unique_id=1748378220]
+shape = SubResource("Shape_EntrySill")
+
+[node name="WindowLeft" type="StaticBody3D" parent="DockingCorridor" unique_id=2028639208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 18, 21)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/WindowLeft" unique_id=381231403]
+mesh = SubResource("Mesh_EntryWindow")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/WindowLeft" unique_id=806541378]
+shape = SubResource("Shape_EntryWindow")
+
+[node name="WindowRight" type="StaticBody3D" parent="DockingCorridor" unique_id=768487155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 18, 21)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/WindowRight" unique_id=1465715089]
+mesh = SubResource("Mesh_EntryWindow")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/WindowRight" unique_id=656702126]
+shape = SubResource("Shape_EntryWindow")
+
+[node name="Rib1" type="Node3D" parent="DockingCorridor" unique_id=627878538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 4)
+
+[node name="PillarL" type="StaticBody3D" parent="DockingCorridor/Rib1" unique_id=1680476284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 0)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/Rib1/PillarL" unique_id=1779555350]
+mesh = SubResource("Mesh_RibPillar")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/Rib1/PillarL" unique_id=83630319]
+shape = SubResource("Shape_RibPillar")
+
+[node name="PillarR" type="StaticBody3D" parent="DockingCorridor/Rib1" unique_id=1646536527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 0)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/Rib1/PillarR" unique_id=1337419350]
+mesh = SubResource("Mesh_RibPillar")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/Rib1/PillarR" unique_id=1694654694]
+shape = SubResource("Shape_RibPillar")
+
+[node name="Beam" type="MeshInstance3D" parent="DockingCorridor/Rib1" unique_id=1944205490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
+mesh = SubResource("Mesh_RibBeam")
+
+[node name="Rib2" type="Node3D" parent="DockingCorridor" unique_id=1023746288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 16)
+
+[node name="PillarL" type="StaticBody3D" parent="DockingCorridor/Rib2" unique_id=1855386940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 0)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/Rib2/PillarL" unique_id=306493882]
+mesh = SubResource("Mesh_RibPillar")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/Rib2/PillarL" unique_id=1372216099]
+shape = SubResource("Shape_RibPillar")
+
+[node name="PillarR" type="StaticBody3D" parent="DockingCorridor/Rib2" unique_id=818042290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 0)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/Rib2/PillarR" unique_id=1786023296]
+mesh = SubResource("Mesh_RibPillar")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/Rib2/PillarR" unique_id=1271211353]
+shape = SubResource("Shape_RibPillar")
+
+[node name="Beam" type="MeshInstance3D" parent="DockingCorridor/Rib2" unique_id=474311907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
+mesh = SubResource("Mesh_RibBeam")
+
+[node name="Rib3" type="Node3D" parent="DockingCorridor" unique_id=164505292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 36)
+
+[node name="PillarL" type="StaticBody3D" parent="DockingCorridor/Rib3" unique_id=1739568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 0)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/Rib3/PillarL" unique_id=257255737]
+mesh = SubResource("Mesh_RibPillar")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/Rib3/PillarL" unique_id=1230175957]
+shape = SubResource("Shape_RibPillar")
+
+[node name="PillarR" type="StaticBody3D" parent="DockingCorridor/Rib3" unique_id=998509578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 0)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/Rib3/PillarR" unique_id=2016571252]
+mesh = SubResource("Mesh_RibPillar")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/Rib3/PillarR" unique_id=13749091]
+shape = SubResource("Shape_RibPillar")
+
+[node name="Beam" type="MeshInstance3D" parent="DockingCorridor/Rib3" unique_id=1539102255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
+mesh = SubResource("Mesh_RibBeam")
+
+[node name="SlideBarrier" type="StaticBody3D" parent="DockingCorridor" unique_id=1077284769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.25, 24)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="DockingCorridor/SlideBarrier" unique_id=1145683678]
+mesh = SubResource("Mesh_SlideBarrier")
+
+[node name="Collision" type="CollisionShape3D" parent="DockingCorridor/SlideBarrier" unique_id=752667875]
+shape = SubResource("Shape_SlideBarrier")
+
+[node name="WarningStrip" type="MeshInstance3D" parent="DockingCorridor/SlideBarrier" unique_id=1058079270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.15, 0)
+mesh = SubResource("Mesh_SlideStrip")
+
+[node name="Light1" type="OmniLight3D" parent="DockingCorridor" unique_id=1036810425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21, 8)
+light_color = Color(0.55, 0.9, 1, 1)
+light_energy = 3.0
+omni_range = 25.0
+
+[node name="Light2" type="OmniLight3D" parent="DockingCorridor" unique_id=1070329610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21, 32)
+light_color = Color(0.55, 0.9, 1, 1)
+light_energy = 3.0
+omni_range = 25.0
+
+[node name="ReactorChasm" type="Node3D" parent="." unique_id=840925442]
+
+[node name="ChasmCeiling" type="StaticBody3D" parent="ReactorChasm" unique_id=1647346261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28, 79)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="ReactorChasm/ChasmCeiling" unique_id=725672635]
+mesh = SubResource("Mesh_ChasmCeiling")
+
+[node name="Collision" type="CollisionShape3D" parent="ReactorChasm/ChasmCeiling" unique_id=1518472941]
+shape = SubResource("Shape_ChasmCeiling")
+
+[node name="HullGirderL" type="MeshInstance3D" parent="ReactorChasm" unique_id=312849788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 11, 79)
+mesh = SubResource("Mesh_ChasmGirder")
+
+[node name="HullGirderR" type="MeshInstance3D" parent="ReactorChasm" unique_id=10973667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 11, 79)
+mesh = SubResource("Mesh_ChasmGirder")
+
+[node name="WindowLeft" type="StaticBody3D" parent="ReactorChasm" unique_id=1719303163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 18, 79)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="ReactorChasm/WindowLeft" unique_id=1364807005]
+mesh = SubResource("Mesh_ChasmWindow")
+
+[node name="Collision" type="CollisionShape3D" parent="ReactorChasm/WindowLeft" unique_id=333437533]
+shape = SubResource("Shape_ChasmWindow")
+
+[node name="WindowRight" type="StaticBody3D" parent="ReactorChasm" unique_id=354286136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 18, 79)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="ReactorChasm/WindowRight" unique_id=1184179133]
+mesh = SubResource("Mesh_ChasmWindow")
+
+[node name="Collision" type="CollisionShape3D" parent="ReactorChasm/WindowRight" unique_id=438053513]
+shape = SubResource("Shape_ChasmWindow")
+
+[node name="WallRun1" type="StaticBody3D" parent="ReactorChasm" unique_id=881238959]
+transform = Transform3D(0.9888462, -0.14894001, 0, 0.14894001, 0.9888462, 0, 0, 0, 1, -4.5, 16.5, 58)
+collision_layer = 2
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="ReactorChasm/WallRun1" unique_id=1184602055]
+mesh = SubResource("Mesh_WallRun")
+
+[node name="Collision" type="CollisionShape3D" parent="ReactorChasm/WallRun1" unique_id=1833124447]
+shape = SubResource("Shape_WallRun")
+
+[node name="WallRun2" type="StaticBody3D" parent="ReactorChasm" unique_id=641996630]
+transform = Transform3D(0.9899025, 0.1417502, 0, -0.1417502, 0.9899025, 0, 0, 0, 1, 4.5, 18, 78)
+collision_layer = 2
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="ReactorChasm/WallRun2" unique_id=201622781]
+mesh = SubResource("Mesh_WallRun")
+
+[node name="Collision" type="CollisionShape3D" parent="ReactorChasm/WallRun2" unique_id=1429038848]
+shape = SubResource("Shape_WallRun")
+
+[node name="WallRun3" type="StaticBody3D" parent="ReactorChasm" unique_id=759065747]
+transform = Transform3D(0.9978862, -0.0649856, 0, 0.0649856, 0.9978862, 0, 0, 0, 1, -4.5, 19.5, 98)
+collision_layer = 2
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="ReactorChasm/WallRun3" unique_id=816865752]
+mesh = SubResource("Mesh_WallRun")
+
+[node name="Collision" type="CollisionShape3D" parent="ReactorChasm/WallRun3" unique_id=582746735]
+shape = SubResource("Shape_WallRun")
+
+[node name="ChasmLight" type="OmniLight3D" parent="ReactorChasm" unique_id=471691848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 78)
+light_color = Color(0.3, 0.75, 1, 1)
+light_energy = 4.0
+omni_range = 45.0
+
+[node name="HangarAtrium" type="Node3D" parent="." unique_id=1507484560]
+
+[node name="HangarEntry" type="StaticBody3D" parent="HangarAtrium" unique_id=754777393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 120)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="HangarAtrium/HangarEntry" unique_id=1092068663]
+mesh = SubResource("Mesh_HangarEntry")
+
+[node name="Collision" type="CollisionShape3D" parent="HangarAtrium/HangarEntry" unique_id=989315963]
+shape = SubResource("Shape_HangarEntry")
+
+[node name="HangarCeiling" type="StaticBody3D" parent="HangarAtrium" unique_id=1566924505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35, 155)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="HangarAtrium/HangarCeiling" unique_id=1249944245]
+mesh = SubResource("Mesh_HangarCeiling")
+
+[node name="Collision" type="CollisionShape3D" parent="HangarAtrium/HangarCeiling" unique_id=1731023672]
+shape = SubResource("Shape_HangarCeiling")
+
+[node name="WindowLeft" type="StaticBody3D" parent="HangarAtrium" unique_id=948121674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 24, 155)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="HangarAtrium/WindowLeft" unique_id=105381014]
+mesh = SubResource("Mesh_HangarWindow")
+
+[node name="Collision" type="CollisionShape3D" parent="HangarAtrium/WindowLeft" unique_id=597945358]
+shape = SubResource("Shape_HangarWindow")
+
+[node name="WindowRight" type="StaticBody3D" parent="HangarAtrium" unique_id=527868997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 24, 155)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="HangarAtrium/WindowRight" unique_id=1561745262]
+mesh = SubResource("Mesh_HangarWindow")
+
+[node name="Collision" type="CollisionShape3D" parent="HangarAtrium/WindowRight" unique_id=109834761]
+shape = SubResource("Shape_HangarWindow")
+
+[node name="GrappleBeam1" type="StaticBody3D" parent="HangarAtrium" unique_id=1058969541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, 148)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="HangarAtrium/GrappleBeam1" unique_id=1289179459]
+mesh = SubResource("Mesh_GrappleBeam")
+
+[node name="Collision" type="CollisionShape3D" parent="HangarAtrium/GrappleBeam1" unique_id=1903274749]
+shape = SubResource("Shape_GrappleBeam")
+
+[node name="Strip" type="MeshInstance3D" parent="HangarAtrium/GrappleBeam1" unique_id=1990404539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+mesh = SubResource("Mesh_GrappleStrip")
+
+[node name="GrappleBeam2" type="StaticBody3D" parent="HangarAtrium" unique_id=88054538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 172)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="HangarAtrium/GrappleBeam2" unique_id=1811380865]
+mesh = SubResource("Mesh_GrappleBeam")
+
+[node name="Collision" type="CollisionShape3D" parent="HangarAtrium/GrappleBeam2" unique_id=2038694854]
+shape = SubResource("Shape_GrappleBeam")
+
+[node name="Strip" type="MeshInstance3D" parent="HangarAtrium/GrappleBeam2" unique_id=196278277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+mesh = SubResource("Mesh_GrappleStrip")
+
+[node name="HangarExit" type="StaticBody3D" parent="HangarAtrium" unique_id=244249323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 192)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="HangarAtrium/HangarExit" unique_id=1748023232]
+mesh = SubResource("Mesh_HangarExit")
+
+[node name="Collision" type="CollisionShape3D" parent="HangarAtrium/HangarExit" unique_id=1539394443]
+shape = SubResource("Shape_HangarExit")
+
+[node name="HangarLight" type="OmniLight3D" parent="HangarAtrium" unique_id=1589120082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31, 160)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 4.5
+omni_range = 55.0
+
+[node name="JumpPad1" type="Area3D" parent="." unique_id=1708628305 groups=["pads"]]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 17.2, 127)
+collision_layer = 4
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="JumpPad1" unique_id=783210377]
+mesh = SubResource("Mesh_JumpPad")
+
+[node name="Collision" type="CollisionShape3D" parent="JumpPad1" unique_id=606562457]
+shape = SubResource("Shape_JumpPad")
+
+[node name="pointA" type="Marker3D" parent="." unique_id=261033246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.25, 206)
+
+[node name="pointB" type="Marker3D" parent="." unique_id=1179526812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.25, 236)
+
+[node name="MovingPlatform" type="AnimatableBody3D" parent="." unique_id=49300532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.25, 206)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="MovingPlatform" unique_id=2074449420]
+mesh = SubResource("Mesh_MovingPlatform")
+
+[node name="Collision" type="CollisionShape3D" parent="MovingPlatform" unique_id=1886050027]
+shape = SubResource("Shape_MovingPlatform")
+
+[node name="Trim" type="MeshInstance3D" parent="MovingPlatform" unique_id=2082170238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("Mesh_ShuttleTrim")
+
+[node name="AirlockWindowL" type="StaticBody3D" parent="." unique_id=651891827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 24, 221)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="AirlockWindowL" unique_id=116856476]
+mesh = SubResource("Mesh_AirlockWindow")
+
+[node name="Collision" type="CollisionShape3D" parent="AirlockWindowL" unique_id=524034649]
+shape = SubResource("Shape_AirlockWindow")
+
+[node name="AirlockWindowR" type="StaticBody3D" parent="." unique_id=1033835954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 24, 221)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="AirlockWindowR" unique_id=910696483]
+mesh = SubResource("Mesh_AirlockWindow")
+
+[node name="Collision" type="CollisionShape3D" parent="AirlockWindowR" unique_id=1966251304]
+shape = SubResource("Shape_AirlockWindow")
+
+[node name="CommandBridge" type="Node3D" parent="." unique_id=606052922]
+
+[node name="BridgeDeck" type="StaticBody3D" parent="CommandBridge" unique_id=924244101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 262)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="CommandBridge/BridgeDeck" unique_id=1836148135]
+mesh = SubResource("Mesh_BridgeDeck")
+
+[node name="Collision" type="CollisionShape3D" parent="CommandBridge/BridgeDeck" unique_id=1341980293]
+shape = SubResource("Shape_BridgeDeck")
+
+[node name="BridgeCeiling" type="StaticBody3D" parent="CommandBridge" unique_id=63021087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, 262)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="CommandBridge/BridgeCeiling" unique_id=1465029720]
+mesh = SubResource("Mesh_BridgeCeiling")
+
+[node name="Collision" type="CollisionShape3D" parent="CommandBridge/BridgeCeiling" unique_id=378800501]
+shape = SubResource("Shape_BridgeCeiling")
+
+[node name="BridgeWindowL" type="StaticBody3D" parent="CommandBridge" unique_id=1454968883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 23.5, 262)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="CommandBridge/BridgeWindowL" unique_id=627728381]
+mesh = SubResource("Mesh_BridgeSideWindow")
+
+[node name="Collision" type="CollisionShape3D" parent="CommandBridge/BridgeWindowL" unique_id=399899641]
+shape = SubResource("Shape_BridgeSideWindow")
+
+[node name="BridgeWindowR" type="StaticBody3D" parent="CommandBridge" unique_id=1198276891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 23.5, 262)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="CommandBridge/BridgeWindowR" unique_id=1932134249]
+mesh = SubResource("Mesh_BridgeSideWindow")
+
+[node name="Collision" type="CollisionShape3D" parent="CommandBridge/BridgeWindowR" unique_id=1971000515]
+shape = SubResource("Shape_BridgeSideWindow")
+
+[node name="BridgeFrontViewport" type="StaticBody3D" parent="CommandBridge" unique_id=494970196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 282)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="CommandBridge/BridgeFrontViewport" unique_id=606844043]
+mesh = SubResource("Mesh_BridgeFrontWindow")
+
+[node name="Collision" type="CollisionShape3D" parent="CommandBridge/BridgeFrontViewport" unique_id=1235996593]
+shape = SubResource("Shape_BridgeFrontWindow")
+
+[node name="BlastDoorSlide" type="StaticBody3D" parent="CommandBridge" unique_id=848111162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24.25, 252)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="CommandBridge/BlastDoorSlide" unique_id=1335162998]
+mesh = SubResource("Mesh_BridgeSlide")
+
+[node name="Collision" type="CollisionShape3D" parent="CommandBridge/BlastDoorSlide" unique_id=1864221870]
+shape = SubResource("Shape_BridgeSlide")
+
+[node name="BridgeLight" type="OmniLight3D" parent="CommandBridge" unique_id=1891646990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26, 268)
+light_color = Color(0.4, 0.9, 1, 1)
+light_energy = 4.0
+omni_range = 35.0
+
+[node name="Goal" type="Area3D" parent="." unique_id=85997575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.5, 274)
+collision_layer = 4
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="Goal" unique_id=957323922]
+mesh = SubResource("Mesh_Goal")
+
+[node name="Collision" type="CollisionShape3D" parent="Goal" unique_id=184336865]
+shape = SubResource("Shape_Goal")

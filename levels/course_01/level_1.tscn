@@ -1,9 +1,21 @@
 [gd_scene format=4 uid="uid://bqqe2rdqb7so6"]
 
+[ext_resource type="Texture2D" uid="uid://bw0evnqhovouh" path="res://assets/HDR_blue_nebulae_3.hdr" id="1_4yxk5"]
 [ext_resource type="Texture2D" uid="uid://bp6d4joqt3coo" path="res://assets/materials/blue_grid.png" id="1_ihfcg"]
 [ext_resource type="Texture2D" uid="uid://cp4ysh3rf60km" path="res://assets/materials/grid.png" id="2_rka8t"]
 [ext_resource type="Texture2D" uid="uid://yupwe0nd4kx6" path="res://assets/materials/black_grid.png" id="3_5hph3"]
 [ext_resource type="Texture2D" uid="uid://cki0ovig20chs" path="res://assets/materials/floor02.png" id="4_j7kpp"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_4yxk5"]
+panorama = ExtResource("1_4yxk5")
+energy_multiplier = 49.76
+
+[sub_resource type="Sky" id="Sky_uhjyh"]
+sky_material = SubResource("PanoramaSkyMaterial_4yxk5")
+
+[sub_resource type="Environment" id="Environment_y487g"]
+background_mode = 2
+sky = SubResource("Sky_uhjyh")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bjebc"]
 resource_name = "blue_grid"
@@ -357,6 +369,16 @@ size = Vector3(13.99, 8.39, 13.2)
 
 [node name="Level1" type="Node3D" unique_id=1107953033]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1279357484]
+environment = SubResource("Environment_y487g")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=965316492]
+transform = Transform3D(-0.99145144, -0.112995796, 0.06523818, 2.7805946e-08, 0.49999994, 0.86602545, -0.13047633, 0.85862213, -0.49572566, -39.70059, 474.9339, -16.850784)
+visible = false
+light_energy = 1.934
+shadow_enabled = true
+directional_shadow_max_distance = 1.0
+
 [node name="Cylinder (2)" type="StaticBody3D" parent="." unique_id=68601530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.6, -6.3, 228.6)
 collision_mask = 16
@@ -617,6 +639,34 @@ material_override = SubResource("StandardMaterial3D_65or1")
 mesh = SubResource("ArrayMesh_pgybl")
 
 [node name="Collision" type="CollisionShape3D" parent="Cube" unique_id=528941521]
+shape = SubResource("ConcavePolygonShape3D_6wb2y")
+
+[node name="Cube2" type="StaticBody3D" parent="." unique_id=2133090706]
+transform = Transform3D(-0.033384867, -0.99944264, 0, 0.99944264, -0.033384867, 0, 0, 0, 1, 5.9701004, 19.63643, -0.1773386)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="Cube2" unique_id=1432145073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68486977, 1.0433183, -0.009349823)
+material_override = SubResource("StandardMaterial3D_65or1")
+mesh = SubResource("ArrayMesh_pgybl")
+skeleton = NodePath("../../Cube2")
+
+[node name="Collision" type="CollisionShape3D" parent="Cube2" unique_id=1249896044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78748894, 1.1168175, 0)
+shape = SubResource("ConcavePolygonShape3D_6wb2y")
+
+[node name="Cube3" type="StaticBody3D" parent="." unique_id=457653616]
+transform = Transform3D(0.015791312, -0.9998755, 0, 0.9998755, 0.015791312, 0, 0, 0, 1, -4.8735075, 19.629642, -0.42118645)
+collision_mask = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="Cube3" unique_id=862309752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024787903, 1.5696025, -0.46689415)
+material_override = SubResource("StandardMaterial3D_65or1")
+mesh = SubResource("ArrayMesh_pgybl")
+skeleton = NodePath("../../Cube3")
+
+[node name="Collision" type="CollisionShape3D" parent="Cube3" unique_id=1457351241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024793625, 1.5699482, 0)
 shape = SubResource("ConcavePolygonShape3D_6wb2y")
 
 [node name="Goal" type="Area3D" parent="." unique_id=635052992]

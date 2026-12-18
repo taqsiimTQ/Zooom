@@ -1,13 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://kfkbxu0sp8lk"]
+[gd_scene load_steps=6 format=3 uid="uid://kfkbxu0sp8lk"]
 
 [ext_resource type="Script" path="res://main.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bw0evnqhovouh" path="res://assets/HDR_blue_nebulae_3.hdr" id="2_hdr"]
 
-[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
-sky_top_color = Color(0.18, 0.39, 0.68, 1)
-sky_horizon_color = Color(0.84, 0.91, 0.97, 1)
-ground_bottom_color = Color(0.31, 0.29, 0.27, 1)
-ground_horizon_color = Color(0.84, 0.91, 0.97, 1)
-ground_curve = 0.08
+[sub_resource type="PanoramaSkyMaterial" id="SkyMaterial"]
+panorama = ExtResource("2_hdr")
+energy_multiplier = 49.76
 
 [sub_resource type="Sky" id="Sky"]
 sky_material = SubResource("SkyMaterial")
@@ -98,6 +96,13 @@ visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
+
+[node name="Level" type="Button" parent="UI/Center/Menu"]
+custom_minimum_size = Vector2(260, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "Course 2: Spaceship"
 
 [node name="Play" type="Button" parent="UI/Center/Menu"]
 custom_minimum_size = Vector2(200, 46)

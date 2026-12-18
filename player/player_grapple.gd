@@ -3,9 +3,10 @@ extends Node
 signal targetable_changed(is_targetable: bool)
 
 const MAX_RANGE := 100.0
-const SPRING_STIFFNESS := 30.0
 const SPRING_DAMPING := 7.0
-const FORCE_SCALE := 4.5
+const MIN_PULL_ACCEL := 45.0
+const MAX_PULL_ACCEL := 85.0
+const PULL_PER_METER := 2.5
 const AIM_SPEED := 5.0
 const ROPE_SPEED := 8.0
 
@@ -53,8 +54,14 @@ func step(dt: float) -> void:
 		attached = false
 	if attached:
 		var offset := anchor - _player.position
-		var direction := offset.normalized()
-		_player.velocity += direction * 30 * (FORCE_SCALE / _player.MASS) * dt
+		var dist := offset.length()
+		if dist > 0.5:
+			var direction := offset / dist
+			var away_speed := _player.velocity.dot(-direction)
+			if away_speed > 0.0:
+				_player.velocity += direction * away_speed * minf(1.0, SPRING_DAMPING * dt)
+			var pull_accel := clampf(MIN_PULL_ACCEL + dist * PULL_PER_METER, MIN_PULL_ACCEL, MAX_PULL_ACCEL)
+			_player.velocity += direction * pull_accel * dt
 
 ## Updates launcher orientation and rope cable transform after player movement.
 func draw_rope(dt: float) -> void:

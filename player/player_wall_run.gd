@@ -13,11 +13,11 @@ var wall_normal := Vector3.ZERO
 var _max_wall_normal_y := cos(deg_to_rad(WALL_ANGLE_LIMIT_DEG))
 var _player: CharacterBody3D
 
-## Initializes wall-run detection and movement with the player body.
+#Initializes wall-run detection and movement with the player body.
 func setup(player: CharacterBody3D) -> void:
 	_player = player
 
-## Detects whether the player is airborne beside a runnable wall and returns the side (-1, 0, 1).
+#Detects whether the player is airborne beside a runnable wall and returns the side (-1, 0, 1).
 func detect(grounded: bool, move: Vector2) -> int:
 	wall_side = 0
 	wall_normal = Vector3.ZERO
@@ -30,7 +30,7 @@ func detect(grounded: bool, move: Vector2) -> int:
 				break
 	return wall_side
 
-## Applies wall-run propulsion, vertical climb/descend control, and wall-jump impulses.
+#Applies wall-run propulsion, vertical climb/descend control, and wall-jump impulses.
 func step(dt: float, move: Vector2, jump: bool) -> void:
 	var along := wall_normal.cross(Vector3.UP).normalized()
 	if along.dot(-_player.basis.z) < 0.0:
