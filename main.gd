@@ -1,53 +1,47 @@
 extends Node3D
 
+# Set to true to skip the menu and start the first course right away.
+const AUTO_START := false
+# "pace" scales how fast the player runs, slides, wall-runs and is pulled in that course.
 const COURSES = [
-	{"name": "Course 2: Spaceship", "scene": preload("res://levels/course_02/level_2.tscn")},
-	{"name": "Course 1: Grid", "scene": preload("res://levels/course_01/level_1.tscn")},
+	{"name": "Course 3: Cubes", "scene": preload("res://levels/course_03/level_3.tscn"), "pace": 0.7,
+		"menu_view": {"from": Vector3(0.6, 87.5, 7.0), "to": Vector3(3.6, 91.3, 17.0)}},
+	{"name": "Course 2: Spaceship", "scene": preload("res://levels/course_02/level_2.tscn"), "pace": 1.0,
+		"menu_view": {"from": Vector3(-0.2, 15.9, 0.4), "to": Vector3(3.8, 16.4, 12.4)}},
+	{"name": "Course 1: Grid", "scene": preload("res://levels/course_01/level_1.tscn"), "pace": 1.0,
+		"menu_view": {"from": Vector3(-0.2, 15.9, 0.4), "to": Vector3(3.8, 16.4, 12.4)}},
 ]
 const PLAYER = preload("res://player/player.tscn")
 const RESTART = preload("res://assets/sfx/Re_Zero.mp3")
+const WIN_SOUND = preload("res://assets/sfx/win.wav")
+const FALL_SOUND = preload("res://assets/sfx/fall.wav")
 enum State { MENU, RUNNING, FALLING, RESULT, RESTARTING }
 
 @onready var menu = $UI/Center/Menu
+@onready var default_environment: Environment = $World.environment
 var state := State.MENU
 var level: Node3D
 var player: CharacterBody3D
 var destination: Marker3D
 var elapsed := 0.0
-var music_enabled := true
-var fade_music: Tween
 var transition: Tween
 var course_index := 0
 
 func _ready():
 	get_tree().auto_accept_quit = false
-	$UI/Music.pressed.connect(toggle_music)
 	menu.get_node("Level").pressed.connect(cycle_level)
 	menu.get_node("Level").text = COURSES[course_index].name
 	menu.get_node("Play").pressed.connect(play)
 	menu.get_node("Exit").pressed.connect(exit_menu)
 	show_menu()
+	if AUTO_START:
+		start_run()
 
 func cycle_level():
 	course_index = (course_index + 1) % COURSES.size()
 	menu.get_node("Level").text = COURSES[course_index].name
-
-func toggle_music():
-	music_enabled = not music_enabled
-	$UI/Music.text = "Music on" if music_enabled else "Music off"
-	update_music()
-
-func update_music():
-	if fade_music:
-		fade_music.kill()
-	fade_music = create_tween().set_parallel().set_ignore_time_scale()
-	for track in [$MenuMusic,$LevelMusic]:
-		var active: bool = music_enabled and ((state == State.MENU) == (track == $MenuMusic))
-		if active and not track.playing:
-			track.play()
-		fade_music.tween_property(track,"volume_linear",0.5 if active else 0.0,1)
-		if not active:
-			fade_music.tween_callback(track.stop).set_delay(1)
+	if state == State.MENU:
+		show_backdrop()
 
 func reset_run():
 	if transition:
@@ -58,24 +52,23 @@ func reset_run():
 		level.queue_free()
 		level = null
 		player = null
+	$World.environment = default_environment
+	$Sun.visible = true
 	$Effects.stop()
 	$UI/Fade.color = Color.TRANSPARENT
 	$UI/Timer.hide()
 	$UI/Crosshair.hide()
+	$UI/GrabHint.hide()
 
 func show_menu():
-	reset_run()
+	show_backdrop()
 	state = State.MENU
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	$MenuCamera.make_current()
 	menu.get_node("Title").text = "ZoooM"
 	menu.get_node("Play").text = "Play"
 	menu.get_node("Exit").text = "Quit"
 	menu.get_node("Result").hide()
 	$UI/Center.show()
-	$UI/Music.show()
-	menu.get_node("Play").grab_focus()
-	update_music()
 
 func exit_menu():
 	if state == State.MENU:
@@ -89,15 +82,34 @@ func _notification(what):
 
 func quit_game():
 	set_process_unhandled_input(false)
-	if fade_music:
-		fade_music.kill()
 	if transition:
 		transition.kill()
-	for track in [$MenuMusic, $LevelMusic, $Effects]:
-		track.stop()
+	if player:
+		player.audio.silence()
+	if level:
+		for sound in level.find_children("*", "AudioStreamPlayer3D", true, false):
+			sound.stop()
+	$Effects.stop()
 	# Allow the audio mixer to release the active streams before teardown.
 	await get_tree().create_timer(0.1, true, false, true).timeout
 	get_tree().quit()
+
+func load_level():
+	level = COURSES[course_index].scene.instantiate()
+	add_child(level)
+	# A level can bring its own lighting mood.
+	if level.has_node("LevelEnvironment"):
+		$World.environment = level.get_node("LevelEnvironment").environment
+	$Sun.visible = not level.has_node("Sun")
+
+## Puts the chosen course behind the menu.
+func show_backdrop():
+	reset_run()
+	load_level()
+	var view: Dictionary = COURSES[course_index].menu_view
+	$MenuCamera.look_at_from_position(view.from, view.to)
+	$MenuCamera.reset_physics_interpolation()
+	$MenuCamera.make_current()
 
 func play():
 	if state == State.MENU or state == State.RESULT:
@@ -106,20 +118,30 @@ func play():
 func start_run():
 	reset_run()
 	state = State.RUNNING
-	level = COURSES[course_index].scene.instantiate()
-	add_child(level)
-	destination = level.get_node("pointB")
+	load_level()
+	destination = level.get_node_or_null("pointB")
 	player = PLAYER.instantiate()
 	player.position = Vector3(-0.11842,15.17737,0.41811)
+	if level.has_node("Spawn"):
+		player.position = level.get_node("Spawn").position
 	player.rotation.y = PI
 	level.add_child(player)
+	player.movement.pace = COURSES[course_index].pace
 	player.camera.make_current()
 	player.targetable_changed.connect(_on_player_targetable_changed)
-	_on_player_targetable_changed(player.targetable)
+	player.surface_in_range_changed.connect(func(_in_range): update_crosshair())
+	player.grab.hint_changed.connect(func(text):
+		$UI/GrabHint.text = text
+		$UI/GrabHint.visible = text != "")
+	update_crosshair()
 	for pad in get_tree().get_nodes_in_group("pads"):
 		pad.body_entered.connect(func(body):
 			if body == player and state == State.RUNNING:
 				player.launch(pad))
+	for zone in get_tree().get_nodes_in_group("kill_zones"):
+		zone.body_entered.connect(func(body):
+			if body == player and state == State.RUNNING:
+				finish(false))
 	level.get_node("Goal").body_entered.connect(func(body):
 		if body == player and state == State.RUNNING:
 			finish(true))
@@ -128,31 +150,41 @@ func start_run():
 	$UI/Timer.show()
 	$UI/Crosshair.show()
 	$UI/Center.hide()
-	$UI/Music.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	update_music()
 
 func _physics_process(dt):
 	if state != State.RUNNING:
 		return
-	var platform := level.get_node("MovingPlatform") as AnimatableBody3D
-	var next := platform.position.move_toward(destination.position,7 * dt)
-	platform.position = next
-	if next.is_equal_approx(destination.position):
-		destination = level.get_node("pointA" if destination.name == "pointB" else "pointB")
+	if destination:
+		var platform := level.get_node("MovingPlatform") as AnimatableBody3D
+		var next := platform.position.move_toward(destination.position,7 * dt)
+		platform.position = next
+		if next.is_equal_approx(destination.position):
+			destination = level.get_node("pointA" if destination.name == "pointB" else "pointB")
 	elapsed += dt
 	var ticks := int(elapsed * 100)
 	$UI/Timer.text = "%02d:%02d.%02d" % [ticks / 6000,ticks / 100 % 60,ticks % 100]
 	if player.position.y < -80:
 		finish(false)
 
-func _on_player_targetable_changed(is_targetable: bool) -> void:
-	$UI/Crosshair.add_theme_color_override("font_color", Color.RED if is_targetable else Color.BLACK)
+func _on_player_targetable_changed(_is_targetable: bool) -> void:
+	update_crosshair()
+
+## White: nothing to pull to. Red: can pull. Pink ring: close enough to a surface to blast.
+func update_crosshair():
+	var color := Color.RED if player.targetable else Color.WHITE
+	if player.grapple.surface_in_range:
+		color = Color(1, 0.35, 0.85)
+	$UI/Crosshair.text = "◉" if player.grapple.surface_in_range else "●"
+	$UI/Crosshair.add_theme_color_override("font_color", color)
 
 func finish(won: bool):
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	$UI/Crosshair.hide()
+	$UI/GrabHint.hide()
 	$UI/Timer.hide()
+	player.audio.silence()
+	$Effects.stream = WIN_SOUND if won else FALL_SOUND
 	$Effects.play()
 	transition = create_tween().set_ignore_time_scale()
 	if won:
@@ -180,7 +212,6 @@ func show_result(won: bool):
 	menu.get_node("Play").text = "Restart"
 	menu.get_node("Exit").text = "Exit"
 	$UI/Center.show()
-	menu.get_node("Play").grab_focus()
 
 func _unhandled_input(event):
 	if state == State.MENU:

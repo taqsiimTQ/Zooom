@@ -1,0 +1,28 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/ship/ice_albedo.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/materials/ship/ice_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/ship/ice_orm.png" id="orm"]
+
+[resource]
+resource_name = "ship_ice"
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("albedo")
+metallic = 1.0
+metallic_texture = ExtResource("orm")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("orm")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("orm")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = true
+texture_filter = 5
+emission_enabled = true
+emission = Color(0.04, 0.2, 0.32, 1)
+emission_energy_multiplier = 0.3

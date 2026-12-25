@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://kof73dyku1hu"]
 
+[ext_resource type="Script" path="res://player/player_audio.gd" id="10_audio"]
 [ext_resource type="Script" uid="uid://donko61i6tgwc" path="res://player/player.gd" id="1"]
 [ext_resource type="Script" uid="uid://csv6sqv86qwde" path="res://player/player_camera.gd" id="2"]
 [ext_resource type="Script" uid="uid://crkupr6rgwdo5" path="res://player/player_crouch.gd" id="3"]
@@ -7,6 +8,9 @@
 [ext_resource type="Script" uid="uid://cnm1nm80xg5fm" path="res://player/player_movement.gd" id="4"]
 [ext_resource type="Script" uid="uid://scxbj620dc33" path="res://player/player_wall_run.gd" id="5"]
 [ext_resource type="Script" uid="uid://dp6wtyk0hq0ck" path="res://player/player_grapple.gd" id="6"]
+[ext_resource type="PackedScene" path="res://assets/models/low_poly_portal_gun.glb" id="7_gun"]
+[ext_resource type="Script" path="res://player/gravity_fx.gd" id="8_fx"]
+[ext_resource type="Script" path="res://player/player_grab.gd" id="9_grab"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_y487g"]
 panorama = ExtResource("3_boad6")
@@ -23,28 +27,11 @@ sky = SubResource("Sky_h30mw")
 resource_local_to_scene = true
 height = 2.455644
 
-[sub_resource type="StandardMaterial3D" id="Gold"]
-albedo_color = Color(1, 0.824, 0.506, 1)
-metallic = 0.55
-roughness = 0.36
-
-[sub_resource type="BoxMesh" id="Launcher"]
-material = SubResource("Gold")
-size = Vector3(0.09739, 0.06778, 0.28233)
-
-[sub_resource type="StandardMaterial3D" id="Line"]
-shading_mode = 0
-albedo_color = Color(0.95, 0.95, 0.95, 1)
-
-[sub_resource type="BoxMesh" id="Cable"]
-material = SubResource("Line")
-size = Vector3(0.025, 0.025, 1)
-
 [node name="Player" type="CharacterBody3D" unique_id=1713086025]
 collision_layer = 16
 collision_mask = 15
 floor_max_angle = 0.610865
-floor_snap_length = 0.25
+floor_snap_length = 0.4
 platform_on_leave = 2
 script = ExtResource("1")
 
@@ -59,14 +46,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.707, 0)
 fov = 60.0
 script = ExtResource("2")
 
-[node name="Launcher" type="MeshInstance3D" parent="Camera" unique_id=1359257681]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.06, -0.52, -1.4)
-mesh = SubResource("Launcher")
+[node name="Launcher" type="Node3D" parent="Camera" unique_id=1359257681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.42, -1.1)
 
-[node name="Rope" type="MeshInstance3D" parent="." unique_id=1398253206]
+[node name="Gun" parent="Camera/Launcher" instance=ExtResource("7_gun")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.067, -0.075, -0.3)
+
+[node name="Muzzle" type="Marker3D" parent="Camera/Launcher"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.31)
+
+[node name="GravityFx" type="Node3D" parent="."]
 top_level = true
-visible = false
-mesh = SubResource("Cable")
+script = ExtResource("8_fx")
 
 [node name="Crouch" type="Node" parent="." unique_id=1786718414]
 script = ExtResource("3")
@@ -79,3 +70,9 @@ script = ExtResource("5")
 
 [node name="Grapple" type="Node" parent="." unique_id=837242742]
 script = ExtResource("6")
+
+[node name="Grab" type="Node" parent="."]
+script = ExtResource("9_grab")
+
+[node name="Audio" type="Node" parent="."]
+script = ExtResource("10_audio")

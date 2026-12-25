@@ -1,6 +1,6 @@
 extends Node
 
-signal crouch_changed(active: bool)
+signal crouch_changed(active: bool, body_shift: float)
 
 const STAND_HEIGHT := 2.455644
 const CROUCH_HEIGHT := 1.0
@@ -23,5 +23,6 @@ func set_crouched(active: bool) -> void:
 		return
 	crouched = active
 	(_collision.shape as CapsuleShape3D).height = CROUCH_HEIGHT if active else STAND_HEIGHT
-	_player.position.y += -shift if active else shift
-	crouch_changed.emit(active)
+	var moved := -shift if active else shift
+	_player.position.y += moved
+	crouch_changed.emit(active, moved)

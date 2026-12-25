@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/gun/shell_albedo.png" id="a"]
+[ext_resource type="Texture2D" path="res://assets/materials/gun/shell_normal.png" id="n"]
+[ext_resource type="Texture2D" path="res://assets/materials/gun/shell_orm.png" id="o"]
+
+[resource]
+resource_name = "gun_shell"
+cull_mode = 2
+albedo_texture = ExtResource("a")
+metallic = 1.0
+metallic_texture = ExtResource("o")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("o")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("n")
+ao_enabled = true
+ao_texture = ExtResource("o")
+uv1_scale = Vector3(0.0068, 0.0068, 0.0068)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
