@@ -17,7 +17,6 @@ Reach the goal as fast as possible. The game shows your final time and restarts 
 
 ## Editing the port
 
-- Large files (textures, sounds, models) use [Git LFS](https://git-lfs.com). Install it and run `git lfs install` before cloning.
 - `main.tscn` and `main.gd` manage the menu, audio, clock, platform movement, and run transitions.
 - `level_1.tscn` contains the converted Unity course, collision shapes, triggers, and platform waypoints. Edit this scene to change the course. Run the project with F5 to play it.
 - `levels/course_03/level_3.tscn` is the spaceship course that starts first. Its materials are in `assets/materials/ship`.
