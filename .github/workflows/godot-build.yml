@@ -1,0 +1,49 @@
+name: Build Godot Game
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        # If you use Git LFS for 3D models/audio, uncomment the line below:
+        # with:
+        #   lfs: true
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8.0 # <-- CHANGE THIS to match your local Godot version
+          use-dotnet: false
+          include-templates: true
+
+      - name: Import assets (pre-heat cache)
+        run: godot --headless --import --quit
+
+      - name: Export Linux
+        run: |
+          mkdir -p build/linux
+          godot --headless --export-release "Linux" build/linux/game.x86_64
+
+      - name: Export Windows
+        run: |
+          mkdir -p build/windows
+          godot --headless --export-release "Windows Desktop" build/windows/game.exe
+
+      - name: Upload Linux build
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-linux-build
+          path: build/linux/
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-windows-build
+          path: build/windows/
