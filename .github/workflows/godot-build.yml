@@ -2,7 +2,7 @@ name: Build Godot Nightly Release
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
 
 permissions:
   contents: write
@@ -19,7 +19,7 @@ jobs:
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.3.0 # Match your exact Godot version
+          version: 4.8.0 # Match your exact Godot version
           use-dotnet: false
           include-templates: true
 
