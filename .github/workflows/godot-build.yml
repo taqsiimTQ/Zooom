@@ -55,4 +55,4 @@ jobs:
           gh release create nightly game-linux.zip game-windows.zip \
             --title "Nightly Build" \
             --notes "Latest build from commit \`${GITHUB_SHA::7}\` on \`main\`." \
-            --prerelease
+            
