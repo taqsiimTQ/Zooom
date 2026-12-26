@@ -1,25 +1,25 @@
-name: Build Godot Game
+name: Build Godot Nightly Release
 
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
+
+permissions:
+  contents: write
 
 jobs:
-  export:
+  export-and-release:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        # If you use Git LFS for 3D models/audio, uncomment the line below:
-        # with:
-        #   lfs: true
+        with:
+          fetch-depth: 0
 
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.8.0 # <-- CHANGE THIS to match your local Godot version
+          version: 4.3.0 # Match your exact Godot version
           use-dotnet: false
           include-templates: true
 
@@ -36,14 +36,23 @@ jobs:
           mkdir -p build/windows
           godot --headless --export-release "Windows Desktop" build/windows/game.exe
 
-      - name: Upload Linux build
-        uses: actions/upload-artifact@v4
-        with:
-          name: godot-linux-build
-          path: build/linux/
+      - name: Package builds
+        run: |
+          zip -rj game-linux.zip build/linux/
+          zip -rj game-windows.zip build/windows/
 
-      - name: Upload Windows build
-        uses: actions/upload-artifact@v4
-        with:
-          name: godot-windows-build
-          path: build/windows/
+      - name: Replace rolling nightly release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Delete old nightly release & tag so no stale assets remain
+          gh release delete nightly --yes --cleanup-tag 2>/dev/null || true
+
+          # Move the 'nightly' tag to the current commit and publish
+          git tag -f nightly
+          git push -f origin nightly
+
+          gh release create nightly game-linux.zip game-windows.zip \
+            --title "Nightly Build" \
+            --notes "Latest build from commit \`${GITHUB_SHA::7}\` on \`main\`." \
+            --prerelease
