@@ -15,7 +15,7 @@ const PLAYER = preload("res://player/player.tscn")
 const RESTART = preload("res://assets/sfx/Re_Zero.mp3")
 const WIN_SOUND = preload("res://assets/sfx/win.wav")
 const FALL_SOUND = preload("res://assets/sfx/fall.wav")
-enum State { MENU, RUNNING, FALLING, RESULT, RESTARTING }
+enum State { INTRO, MENU, RUNNING, FALLING, RESULT, RESTARTING }
 
 @onready var menu = $UI/Center/Menu
 @onready var default_environment: Environment = $World.environment
@@ -26,6 +26,7 @@ var destination: Marker3D
 var elapsed := 0.0
 var transition: Tween
 var course_index := 0
+var _intro_started := false
 
 func _ready():
 	get_tree().auto_accept_quit = false
@@ -33,9 +34,37 @@ func _ready():
 	menu.get_node("Level").text = COURSES[course_index].name
 	menu.get_node("Play").pressed.connect(play)
 	menu.get_node("Exit").pressed.connect(exit_menu)
-	show_menu()
 	if AUTO_START:
+		$UI/Intro.queue_free()
 		start_run()
+	else:
+		start_intro()
+
+func start_intro():
+	state = State.INTRO
+	_intro_started = false
+	$UI/Center.hide()
+	$UI/Intro.show()
+	$UI/Intro/Video.loop = false
+	$UI/Intro/Video.finished.connect(finish_intro, CONNECT_ONE_SHOT)
+	$UI/Intro/Video.play()
+
+func finish_intro():
+	if state != State.INTRO:
+		return
+	if has_node("UI/Intro"):
+		$UI/Intro/Video.stop()
+		$UI/Intro.hide()
+		$UI/Intro.queue_free()
+	show_menu()
+
+func _process(_dt):
+	if state == State.INTRO and has_node("UI/Intro"):
+		var video := $UI/Intro/Video as VideoStreamPlayer
+		if video.is_playing():
+			_intro_started = true
+		elif _intro_started:
+			finish_intro()
 
 func cycle_level():
 	course_index = (course_index + 1) % COURSES.size()
@@ -214,6 +243,11 @@ func show_result(won: bool):
 	$UI/Center.show()
 
 func _unhandled_input(event):
+	if state == State.INTRO:
+		if event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_SPACE or event.physical_keycode == KEY_SPACE):
+			get_viewport().set_input_as_handled()
+			finish_intro()
+		return
 	if state == State.MENU:
 		return
 	if event.is_action_pressed("ui_cancel"):

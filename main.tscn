@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://kfkbxu0sp8lk"]
+[gd_scene load_steps=7 format=3 uid="uid://kfkbxu0sp8lk"]
 
 [ext_resource type="Script" path="res://ui/menu_screen.gd" id="menu_screen"]
 [ext_resource type="Script" path="res://main.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://bw0evnqhovouh" path="res://assets/HDR_blue_nebulae_3.hdr" id="2_hdr"]
+[ext_resource type="VideoStream" path="res://assets/titleSeq.ogv" id="3_title_video"]
 
 [sub_resource type="PanoramaSkyMaterial" id="SkyMaterial"]
 panorama = ExtResource("2_hdr")
@@ -125,3 +126,40 @@ text = "Course 3: Cubes"
 [node name="Exit" type="Button" parent="UI/Center/Menu"]
 layout_mode = 0
 text = "Quit"
+
+[node name="Intro" type="ColorRect" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Video" type="VideoStreamPlayer" parent="UI/Intro"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("3_title_video")
+expand = true
+
+[node name="SkipHint" type="Label" parent="UI/Intro"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -48.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Press SPACE to skip"
+horizontal_alignment = 2
