@@ -32,6 +32,8 @@ func _ready():
 	get_tree().auto_accept_quit = false
 	menu.get_node("Level").pressed.connect(cycle_level)
 	menu.get_node("Level").text = COURSES[course_index].name
+	menu.get_node("Fullscreen").pressed.connect(toggle_fullscreen)
+	update_fullscreen_label()
 	menu.get_node("Play").pressed.connect(play)
 	menu.get_node("Exit").pressed.connect(exit_menu)
 	if AUTO_START:
@@ -71,6 +73,17 @@ func cycle_level():
 	menu.get_node("Level").text = COURSES[course_index].name
 	if state == State.MENU:
 		show_backdrop()
+
+func toggle_fullscreen():
+	var mode := DisplayServer.window_get_mode()
+	var is_full := mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if is_full else DisplayServer.WINDOW_MODE_FULLSCREEN)
+	update_fullscreen_label()
+
+func update_fullscreen_label():
+	var mode := DisplayServer.window_get_mode()
+	var is_full := mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	menu.get_node("Fullscreen").text = "Fullscreen: On" if is_full else "Fullscreen: Off"
 
 func reset_run():
 	if transition:

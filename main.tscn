@@ -123,6 +123,10 @@ text = "Play"
 layout_mode = 0
 text = "Course 3: Cubes"
 
+[node name="Fullscreen" type="Button" parent="UI/Center/Menu"]
+layout_mode = 0
+text = "Fullscreen: Off"
+
 [node name="Exit" type="Button" parent="UI/Center/Menu"]
 layout_mode = 0
 text = "Quit"

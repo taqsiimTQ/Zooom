@@ -16,17 +16,17 @@ const GRAVITY := Color(1.0, 0.38, 0.86)
 const TILT := -0.06
 const LEAN := -0.18
 const ITEM_X := 92.0
-const ITEM_STEP := 88.0
+const ITEM_STEP := 74.0
 const INTRO := 0.45
 
 @onready var _title: Label = $Menu/Title
 @onready var _result: Label = $Menu/Result
-@onready var _items: Array[Button] = [$Menu/Play, $Menu/Level, $Menu/Exit]
+@onready var _items: Array[Button] = [$Menu/Play, $Menu/Level, $Menu/Fullscreen, $Menu/Exit]
 
 var _font := SystemFont.new()
 var _sound := AudioStreamPlayer.new()
 var _time := 0.0
-var _picked: Array[float] = [0.0, 0.0, 0.0]
+var _picked: Array[float] = [0.0, 0.0, 0.0, 0.0]
 
 func _ready() -> void:
 	_font.font_names = PackedStringArray(["Bahnschrift", "Arial Narrow", "Arial", "sans-serif"])
@@ -90,13 +90,13 @@ func _fit_item(index: int) -> void:
 	_items[index].size = area
 
 func _item_font_size(index: int) -> int:
-	return 36 if index == 1 else 52
+	return 36 if index == 1 or index == 2 else 52
 
 func _text_width(index: int) -> float:
 	return _font.get_string_size(_items[index].text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, _item_font_size(index)).x
 
 func _item_position(index: int) -> Vector2:
-	return Vector2(ITEM_X - index * 8.0, size.y * 0.57 + index * ITEM_STEP)
+	return Vector2(ITEM_X - index * 8.0, size.y * 0.52 + index * ITEM_STEP)
 
 func _process(dt: float) -> void:
 	if not is_visible_in_tree():
@@ -219,6 +219,8 @@ func _draw_help() -> void:
 	var text := "UP / DOWN  CHOOSE        ENTER  CONFIRM"
 	if _items[1].has_focus():
 		text = "ENTER  CHANGE COURSE"
+	elif _items[2].has_focus():
+		text = "ENTER  TOGGLE FULLSCREEN"
 	var width := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
 	draw_set_transform_matrix(Transform2D(0.0, Vector2.ONE, LEAN, Vector2(size.x - width - 80.0 + (1.0 - _arrive(0.35)) * 500.0, size.y - 40.0)))
 	draw_colored_polygon(_bar(width + 40.0, 36.0), Color(NAVY, 0.85))
